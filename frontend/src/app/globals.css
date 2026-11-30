@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #02030a; }
+::selection { background: #22d3ee55; }
+
+@layer components {
+  .glass {
+    @apply bg-slate-950/70 backdrop-blur-xl border border-cyan-300/15 shadow-[0_0_40px_-10px_rgba(34,211,238,0.35)];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-cyan-300 text-slate-950 hover:bg-white; }
+  .btn-ghost { @apply btn border border-white/15 text-slate-100 hover:border-cyan-300/60 hover:bg-white/5; }
+  .chip { @apply inline-block rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-slate-200; }
+  .kbd { @apply inline-block min-w-[1.6em] rounded border border-white/25 bg-white/10 px-1.5 text-center font-mono text-[11px] leading-5; }
+  .label-sm { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300/80; }
+  .realm-label {
+    @apply rounded-lg border px-3 py-1.5 text-center bg-slate-950/50 backdrop-blur-sm;
+    text-shadow: 0 0 12px currentColor;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #22d3ee44; border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
