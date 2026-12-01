@@ -43,7 +43,7 @@ export default function Recruiter() {
             <p className="mt-6 max-w-2xl leading-relaxed text-slate-300">{profile.summary}</p>
             {profile.goals && <p className="mt-3 max-w-2xl text-slate-300">{profile.goals}</p>}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a className="btn-primary !px-6 !py-3" href={profile.resumeUrl} download>⤓ Download CV</a>
+              <a className="btn-primary !px-6 !py-3" href={profile.resumeUrl} {...(profile.resumeUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : { download: true })}>⤓ Download CV</a>
               <a className="btn-ghost !px-6 !py-3" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
               <a className="btn-ghost !px-6 !py-3" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a className="btn-ghost !px-6 !py-3" href="#contact">Contact</a>

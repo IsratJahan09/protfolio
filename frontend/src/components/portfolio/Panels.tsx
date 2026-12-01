@@ -9,7 +9,7 @@ import ContactForm from "./ContactForm";
 export function Links({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
-      <a className="btn-primary" href={profile.resumeUrl} download>⤓ Download CV</a>
+      <a className="btn-primary" href={profile.resumeUrl} {...(profile.resumeUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : { download: true })}>⤓ Download CV</a>
       {profile.github && <a className="btn-ghost" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
       {profile.linkedin && <a className="btn-ghost" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
       <a className="btn-ghost" href={`mailto:${profile.email}`}>✉ {profile.email}</a>

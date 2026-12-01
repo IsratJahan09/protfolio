@@ -90,7 +90,7 @@ export default function Landing({ webgl, onEnter, prefetchWorld }: { webgl: bool
           <button className="btn-ghost !py-1.5" onClick={() => setSetting("quality", quality === "high" ? "low" : "high")}>Graphics: {quality}</button>
           {webgl && <button className="btn-ghost !py-1.5" onClick={() => onEnter(true)} disabled={!done.has("world")}>Skip intro ⏭</button>}
           <Link className="btn-ghost !py-1.5" href="/lite">2D mode</Link>
-          <a className="btn-ghost !py-1.5" href={profile.resumeUrl} download>⤓ CV</a>
+          <a className="btn-ghost !py-1.5" href={profile.resumeUrl} {...(profile.resumeUrl.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : { download: true })}>⤓ CV</a>
         </div>
       )}
 

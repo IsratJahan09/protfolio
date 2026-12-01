@@ -27,7 +27,7 @@ export const profile = {
   showPhone: false, // set true to display the phone number on the site
   github: "https://github.com/IsratJahan09",
   linkedin: "https://linkedin.com/in/isratjahan099",
-  resumeUrl: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Israt_Jahan_Resume.pdf`,
+  resumeUrl: process.env.NEXT_PUBLIC_RESUME_URL || `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/Israt_Jahan_Resume.pdf`,
   summary:
     "Computer Science and Engineering student at East Delta University (CGPA 3.58/4.00) who builds full-stack and AI-powered applications — from a sentiment-aware RAG system for competitor intelligence (accepted at MIET 2026, Springer Nature LNNS) to cross-platform learning apps. Competitive programmer with 1300+ problems solved and an ICPC 2024 Dhaka Regional contestant.",
   /** Optional. Add a sentence about what you're looking for (e.g. role type). Hidden while empty. */
